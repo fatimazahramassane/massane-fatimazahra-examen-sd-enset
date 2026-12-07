@@ -4,13 +4,30 @@ server:
 spring:
   application:
     name: api-gateway
+  config:
+    import: "optional:configserver:${CONFIG_URL:http://127.0.0.1:8888}"
   cloud:
     gateway:
       server:
         webflux:
           routes:
+            - id: beneficiaries
+              uri: lb://beneficiary-service
+              predicates:
+                - Path=/api/beneficiaries,/api/beneficiaries/**
+            - id: transfers
+              uri: lb://transfer-service
+              predicates:
+                - Path=/api/transfers,/api/transfers/**
             - id: chatbot
-              uri: ${CHATBOT_URL:http://127.0.0.1:8085}
+              uri: lb://chat-bot-service
               predicates:
                 - Path=/api/chat
                 - Method=POST
+eureka:
+  client:
+    service-url:
+      defaultZone: "${EUREKA_URL:http://127.0.0.1:8761/eureka/}"
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1

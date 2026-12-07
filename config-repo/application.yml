@@ -1,0 +1,9 @@
+spring:
+  application:
+    admin:
+      enabled: false
+  jackson:
+    default-property-inclusion: always
+server:
+  error:
+    include-message: always

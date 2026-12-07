@@ -4,6 +4,8 @@ server:
 spring:
   application:
     name: chat-bot-service
+  config:
+    import: "optional:configserver:${CONFIG_URL:http://127.0.0.1:8888}"
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
@@ -24,3 +26,10 @@ spring:
               url: ${BENEFICIARY_MCP_URL:http://127.0.0.1:8081}
             transfers:
               url: ${TRANSFER_MCP_URL:http://127.0.0.1:8082}
+eureka:
+  client:
+    service-url:
+      defaultZone: "${EUREKA_URL:http://127.0.0.1:8761/eureka/}"
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1

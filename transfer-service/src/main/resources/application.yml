@@ -4,6 +4,17 @@ server:
 spring:
   application:
     name: transfer-service
+  config:
+    import: "optional:configserver:${CONFIG_URL:http://127.0.0.1:8888}"
+  datasource:
+    url: "jdbc:h2:file:${BANK_DATA_DIR:./data}/transfer"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  sql:
+    init:
+      mode: always
   ai:
     mcp:
       server:
@@ -15,3 +26,21 @@ spring:
           resource: false
           prompt: false
           completion: false
+axon:
+  axonserver:
+    servers: "${AXON_SERVER:127.0.0.1:8124}"
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson
+  eventhandling:
+    processors:
+      transfer-projection:
+        mode: tracking
+eureka:
+  client:
+    service-url:
+      defaultZone: "${EUREKA_URL:http://127.0.0.1:8761/eureka/}"
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1

@@ -42,3 +42,4 @@ frontend/.npm-cache/
 *.jks
 secrets/
 secrets.*
+data/
