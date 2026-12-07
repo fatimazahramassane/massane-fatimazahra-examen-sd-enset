@@ -1,0 +1,17 @@
+server:
+  address: 127.0.0.1
+  port: 8081
+spring:
+  application:
+    name: beneficiary-service
+  ai:
+    mcp:
+      server:
+        name: beneficiary-service
+        protocol: STREAMABLE
+        type: SYNC
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
+          completion: false

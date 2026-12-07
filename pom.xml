@@ -13,6 +13,8 @@
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
     <modules>
+        <module>beneficiary-service</module>
+        <module>transfer-service</module>
         <module>api-gateway</module>
         <module>chat-bot-service</module>
     </modules>

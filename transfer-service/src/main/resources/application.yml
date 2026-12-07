@@ -1,0 +1,17 @@
+server:
+  address: 127.0.0.1
+  port: 8082
+spring:
+  application:
+    name: transfer-service
+  ai:
+    mcp:
+      server:
+        name: transfer-service
+        protocol: STREAMABLE
+        type: SYNC
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
+          completion: false
