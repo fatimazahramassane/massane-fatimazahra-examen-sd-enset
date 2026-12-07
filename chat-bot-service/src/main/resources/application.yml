@@ -1,0 +1,26 @@
+server:
+  port: 8085
+  address: 127.0.0.1
+spring:
+  application:
+    name: chat-bot-service
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4.1-mini}
+          max-completion-tokens: 450
+    retry:
+      max-attempts: 1
+    mcp:
+      client:
+        name: exam-chatbot
+        type: SYNC
+        request-timeout: 10s
+        streamable-http:
+          connections:
+            beneficiaries:
+              url: ${BENEFICIARY_MCP_URL:http://127.0.0.1:8081}
+            transfers:
+              url: ${TRANSFER_MCP_URL:http://127.0.0.1:8082}

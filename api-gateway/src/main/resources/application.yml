@@ -1,0 +1,16 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: chatbot
+              uri: ${CHATBOT_URL:http://127.0.0.1:8085}
+              predicates:
+                - Path=/api/chat
+                - Method=POST
