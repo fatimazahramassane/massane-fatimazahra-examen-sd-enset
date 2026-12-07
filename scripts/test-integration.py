@@ -18,7 +18,7 @@ def http(url, method="GET", body=None, headers=None):
         response = error
     with response:
         text = response.read().decode()
-        if text and "application/json" in response.headers.get("Content-Type", ""):
+        if text and "json" in response.headers.get("Content-Type", ""):
             text = json.loads(text)
         return response.status, response.headers, text
 
